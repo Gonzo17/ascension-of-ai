@@ -15,10 +15,18 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
 
   routeRules: {
-    '/': { prerender: true }
+    '/': { prerender: true },
+    '/prototype-map': { ssr: false } // PROTOTYPE
   },
 
   compatibilityDate: '2025-01-15',
+
+  // PROTOTYPE: pre-bundle three so the first load does not trigger a reload loop
+  vite: {
+    optimizeDeps: {
+      include: ['three', ...['postprocessing/EffectComposer', 'postprocessing/RenderPass', 'postprocessing/UnrealBloomPass', 'postprocessing/OutputPass', 'environments/RoomEnvironment', 'lines/LineSegments2', 'lines/LineSegmentsGeometry', 'lines/LineMaterial', 'utils/BufferGeometryUtils'].map(m => `three/examples/jsm/${m}.js`)]
+    }
+  },
 
   eslint: {
     config: {
@@ -42,7 +50,7 @@ export default defineNuxtConfig({
     redirectOptions: {
       login: '/login',
       callback: '/confirm',
-      exclude: ['/', '/login', '/confirm']
+      exclude: ['/', '/login', '/confirm', '/prototype-map'] // PROTOTYPE: drop '/prototype-map'
     }
   }
 })

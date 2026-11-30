@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "prototype-map", "runtimeExecutable": "corepack", "runtimeArgs": ["pnpm", "prototype:map"], "port": 3000 }
+  ]
+}
